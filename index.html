@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RNN Gamified: The Sequence Master</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <h1>🧠 Advanced Neural Networks</h1>
+        <p class="subtitle">From Static Images to Living Sequences</p>
+    </header>
+
+    <div class="container">
+
+        <!-- MODULE 1: TYPES OF NETWORKS -->
+        <section id="module1" class="module active">
+            <div class="module-header">
+                <h2>Let's see it in action! 🎬</h2>
+                <p>Different problems need different brains. Meet the team below.</p>
+            </div>
+
+            <!-- ANALOGY SECTION -->
+            <div class="concept-card">
+                <h3>The Idea: Teamwork (Not Magic) 🤝</h3>
+                <p>Imagine you have a difficult problem. Asking <strong>one person</strong> (a neuron) is okay. But
+                    asking a <strong>whole team</strong> (a Neural Network) is much better.</p>
+                <p>Here is how the team works together:</p>
+                <ul>
+                    <li><strong>Layer 1 (The Rookies):</strong> "I think I see a straight line..."</li>
+                    <li><strong>Layer 2 (The Artists):</strong> "Hold on! Those lines make an ear shape!"</li>
+                    <li><strong>Output (The Boss):</strong> "Great work team. It is definitely a cat." 🐱</li>
+                </ul>
+            </div>
+
+
+
+
+            <!-- VISUALIZATION: HIDDEN LAYERS (THE ART STUDIO) -->
+            <section id="visualization-hidden" class="module"
+                style="margin-top: 2rem; border-top: 4px dashed black; padding-top: 2rem; border-bottom: 4px dashed black; padding-bottom: 2rem;">
+                <div class="module-header" style="background-color: #f9f9db; padding: 1rem; border: 3px solid black;">
+                    <h2>👀 Watch the Team Work!</h2>
+                    <p>See how the Rookies (Layer 1) and Artists (Layer 2) find the Cat together.</p>
+                </div>
+
+                <div class="activity-box">
+                    <div class="activity-header">
+                        <h3>� Activity: Build the Cat</h3>
+                        <p>Click the buttons below. See how "noise" turns into a cat!</p>
+                    </div>
+
+                    <div class="art-studio-container"
+                        style="display: flex; flex-direction: column; align-items: center; gap: 2rem;">
+
+                        <div class="layer-progress" style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                            <button id="layer-btn-1" class="layer-btn" onclick="showLayer(1)">Layer 1: Input
+                                (Pixels)</button>
+                            <span class="arrow">➡️</span>
+                            <button id="layer-btn-2" class="layer-btn" onclick="showLayer(2)" disabled>Layer 2: Hidden
+                                (Features)</button>
+                            <span class="arrow">➡️</span>
+                            <button id="layer-btn-3" class="layer-btn" onclick="showLayer(3)" disabled>Layer 3: Output
+                                (Cat)</button>
+                        </div>
+
+                        <div id="art-canvas" class="art-canvas"
+                            style="border: 4px solid black; width: 300px; height: 300px; display: flex; align-items: center; justify-content: center; background: white; font-size: 5rem;">
+                            Waiting...
+                        </div>
+
+                        <p id="layer-description" style="font-style: italic; font-weight: bold; min-height: 2rem;">Click
+                            "Layer 1" to start!</p>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 2: ACTIVATION FUNCTIONS (Moved) -->
+            <section id="module2" class="module"
+                style="margin-top: 2rem; border-bottom: 4px dashed black; padding-bottom: 2rem;">
+                <div class="module-header">
+                    <h2>How does the Team Decide? (Activation Rules) 🚦</h2>
+                    <p>The Rookies (Layer 1) and Artists (Layer 2) can't just guess. They follow strict rules.</p>
+                </div>
+                <!-- ANALOGY -->
+                <div class="concept-card">
+                    <h3>The Rulebook: Where & Why? 📖</h3>
+                    <p>The neural network has two main zones. Each needs a different rule:</p>
+                    <ul>
+                        <li><strong>Zone 1: The Hidden Layers (Rookies/Artists)</strong><br>
+                            <em>Goal:</em> Filter out noise. Create clear features.<br>
+                            <em>Cure:</em> <strong>ReLU</strong> (The Filter). "If it's negative junk, make it 0. If
+                            it's a feature, keep it!"
+                        </li>
+                        <br>
+                        <li><strong>Zone 2: The Output Layer (The Boss)</strong><br>
+                            <em>Goal:</em> Give a final confidence score.<br>
+                            <em>Cure:</em> <strong>Sigmoid</strong> (The Probability). "Squish everything between 0% and
+                            100%."
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ACTIVITY: DESIGN THE RULES -->
+                <div class="activity-box">
+                    <div class="activity-header">
+                        <h3>🧠 Activity: Design the Brain's Rules</h3>
+                        <p>The team is confused. Tell them which rule to use!</p>
+                    </div>
+
+                    <div class="game-container" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <!-- Scenario 1 -->
+                        <div class="case-study">
+                            <div class="case-details" style="width: 100%;">
+                                <h4>Scenario 1: The Artist's Problem</h4>
+                                <p>"I'm trying to find an eye, but there is too much negative noise in the image!"</p>
+                                <div class="diagnosis-area">
+                                    <label>Which rule helps?</label>
+                                    <select id="rule-design-1">
+                                        <option value="">Select a Rule...</option>
+                                        <option value="sigmoid">Sigmoid (0-100%)</option>
+                                        <option value="relu">ReLU (Filter Negative)</option>
+                                        <option value="linear">Nothing (Raw Score)</option>
+                                    </select>
+                                    <span id="rule-result-1" class="result-icon"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scenario 2 -->
+                        <div class="case-study">
+                            <div class="case-details" style="width: 100%;">
+                                <h4>Scenario 2: The Boss's Problem</h4>
+                                <p>"I need to tell the user how likely it is a Cat. I have a raw score of 540."</p>
+                                <div class="diagnosis-area">
+                                    <label>Which rule helps?</label>
+                                    <select id="rule-design-2">
+                                        <option value="">Select a Rule...</option>
+                                        <option value="relu">ReLU (Keep Positive)</option>
+                                        <option value="sigmoid">Sigmoid (Convert to %)</option>
+                                        <option value="linear">Nothing (Raw Score)</option>
+                                    </select>
+                                    <span id="rule-result-2" class="result-icon"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="check-btn" onclick="checkRuleDesign()">Fix the Brain</button>
+                        <div id="rule-feedback" class="feedback-msg"></div>
+                    </div>
+                </div>
+                <!-- REFERENCE TABLE -->
+                <div class="activity-box">
+                    <div class="activity-header">
+                        <h3>Reference: Meet the Functions</h3>
+                    </div>
+                    <table class="reference-table">
+                        <thead>
+                            <tr>
+                                <th>Function</th>
+                                <th>Analogy</th>
+                                <th>Formula</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Sigmoid</strong></td>
+                                <td>"Probability Meter" (0% to 100%)</td>
+                                <td>1 / (1 + e^-z)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ReLU</strong></td>
+                                <td>"The Strict Teacher" (Negative = 0)</td>
+                                <td>max(0, z)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tanh</strong></td>
+                                <td>"Love/Hate Meter" (-1 to +1)</td>
+                                <td>tanh(z)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- ACTIVITY: ACTIVATION GAME -->
+                <div class="activity-box">
+                    <div class="activity-header">
+                        <h3>🎮 Activity: The Activation Game (Pass or Fail?)</h3>
+                        <p>You are the function! Decide what signal passes through.</p>
+                    </div>
+                    <div class="game-container" id="activation-game">
+                        <!-- ReLU Level -->
+                        <div class="case-study">
+                            <div class="case-details" style="width: 100%;">
+                                <h4>1. Play as ReLU (The Optimist)</h4>
+                                <p>Rule: If negative, return 0. If positive, keep it.</p>
+                                <div class="game-row">
+                                    <span>Input: -100 (Bad Day) ➡️ Output:</span>
+                                    <input type="number" id="relu-input-1" placeholder="?">
+                                    <span class="hint">(Hint: Block the negativity!)</span>
+                                </div>
+                                <div class="game-row">
+                                    <span>Input: +50 (Good Day) ➡️ Output:</span>
+                                    <input type="number" id="relu-input-2" placeholder="?">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Sigmoid Level -->
+                        <div class="case-study">
+                            <div class="case-details" style="width: 100%;">
+                                <h4>2. Play as Sigmoid (The Balancer)</h4>
+                                <p>Rule: Convert to probability 0.0 to 1.0</p>
+                                <div class="game-row">
+                                    <span>Input: 0 (Neutral) ➡️ Output:</span>
+                                    <input type="number" id="sigmoid-input-1" placeholder="0.?" step="0.1">
+                                    <span class="hint">(Hint: What is 50% chance as a decimal?)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="activation-feedback" class="feedback-msg"></div>
+                        <button class="check-btn" onclick="checkActivationGame()">Check Answers</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ACTIVITY 1: THE JOB INTERVIEW -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <!-- ACTIVITY 1: THE JOB INTERVIEW -->
+                    <div class="activity-box">
+                        <div class="activity-header">
+                            <h3>👔 Activity: The Hiring Manager</h3>
+                            <p>We have 3 different AI brains. Drag them to the job they are best at!</p>
+                        </div>
+
+                        <div class="game-container" id="job-interview-game">
+                            <div class="candidates">
+                                <div class="draggable" draggable="true" id="mlp" ondragstart="drag(event)">
+                                    <div class="icon">📊</div>
+                                    <div class="name">MLP (The Analyst)</div>
+                                    <div class="desc">"I love simple numbers & spreadsheets."</div>
+                                </div>
+                                <div class="draggable" draggable="true" id="cnn" ondragstart="drag(event)">
+                                    <div class="icon">👁️</div>
+                                    <div class="name">CNN (The Artist)</div>
+                                    <div class="desc">"I see patterns in photos & pixels."</div>
+                                </div>
+                                <div class="draggable" draggable="true" id="rnn" ondragstart="drag(event)">
+                                    <div class="icon">⏳</div>
+                                    <div class="name">RNN (The Historian)</div>
+                                    <div class="desc">"I remember what you said 5 mins ago."</div>
+                                </div>
+                            </div>
+
+                            <div class="jobs">
+                                <div class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)"
+                                    data-expected="cnn">
+                                    <div class="job-title">Face ID System</div>
+                                    <div class="job-desc">Needs to recognize eyes, noses, faces.</div>
+                                    <div class="placeholder">Drop Candidate Here</div>
+                                </div>
+                                <div class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)"
+                                    data-expected="rnn">
+                                    <div class="job-title">Autocorrect</div>
+                                    <div class="job-desc">Needs to predict the *next* word based on history.</div>
+                                    <div class="placeholder">Drop Candidate Here</div>
+                                </div>
+                                <div class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)"
+                                    data-expected="mlp">
+                                    <div class="job-title">House Price Predictor</div>
+                                    <div class="job-desc">Needs to calculate price based on size & rooms.</div>
+                                    <div class="placeholder">Drop Candidate Here</div>
+                                </div>
+                            </div>
+
+                            <div id="job-game-feedback" class="feedback-msg"></div>
+                        </div>
+                    </div>
+
+                    <!-- ACTIVITY 2: THE AI DOCTOR -->
+                    <div class="activity-box">
+                        <div class="activity-header">
+                            <h3>🩺 Activity: The AI Doctor</h3>
+                            <p>Why did the simple network (MLP) fail? Diagnose the issue.</p>
+                        </div>
+
+                        <div class="case-study">
+                            <div class="case-icon">🎵</div>
+                            <div class="case-details">
+                                <h4>Case 1: The Music Listener</h4>
+                                <p><strong>Input:</strong> A 3-minute song.</p>
+                                <p><strong>Failure:</strong> The MLP tried to listen to the whole song at once and
+                                    crashed. It
+                                    missed the rhythm.</p>
+                                <div class="diagnosis-area">
+                                    <label>Doctor's Order:</label>
+                                    <select id="diagnosis-1">
+                                        <option value="">Select a Cure...</option>
+                                        <option value="wrong">Use more layers</option>
+                                        <option value="correct">Use a network with MEMORY (RNN)</option>
+                                        <option value="wrong">Make the song shorter</option>
+                                    </select>
+                                    <span id="result-1" class="result-icon"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="case-study">
+                            <div class="case-icon">📸</div>
+                            <div class="case-details">
+                                <h4>Case 2: The Face Detector</h4>
+                                <p><strong>Input:</strong> A photo of a face.</p>
+                                <p><strong>Failure:</strong> The MLP memorized the face in the <em>center</em>. When the
+                                    face
+                                    moved to the <em>corner</em>, it said "No Face!"</p>
+                                <div class="diagnosis-area">
+                                    <label>Doctor's Order:</label>
+                                    <select id="diagnosis-2">
+                                        <option value="">Select a Cure...</option>
+                                        <option value="wrong">Train for 1000 years</option>
+                                        <option value="correct">Use a network that scans PATTERNS (CNN)</option>
+                                        <option value="wrong">Delete the photo</option>
+                                    </select>
+                                    <span id="result-2" class="result-icon"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="check-btn" onclick="checkDoctor()">Submit Diagnosis</button>
+                    </div>
+
+
+
+        </section>
+
+
+
+
+
+        <!-- MODULE 3: RECURRENT NEURAL NETWORKS -->
+        <section id="module3" class="module">
+            <div class="module-header">
+                <h2>The Next Challenge: Time & Memory ⏳</h2>
+                <p>The "Team" above is great at photos. But they have a big problem: <strong>Amnesia</strong>.</p>
+            </div>
+
+            <!-- ANALOGY -->
+            <!-- ANALOGY -->
+            <div class="concept-card">
+                <h3>The Problem: The 'Forgetful' Support Bot 🤖</h3>
+                <p>Have you ever talked to a bad chatbot? It feels like this:</p>
+                <div style="background: #eef; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p><strong>You:</strong> "I lost my <strong>credit card</strong>." 💳</p>
+                    <p><strong>Bot (Standard Network):</strong> "Okay, I have blocked it."</p>
+                    <p><strong>You:</strong> "When will the <strong>new one</strong> arrive?" 🚚</p>
+                    <p><strong>Bot (Standard Network):</strong> "When will the new <strong>WHAT</strong> arrive? A
+                        check? A statement? A hat? I don't know what 'one' refers to!"</p>
+                </div>
+                <p>Standard Networks (MLPs) fail here because they see the sentence "When will the new one arrive?"
+                    <strong>in isolation</strong>. They forgot you were talking about a <em>credit card</em> just
+                    seconds ago.
+                </p>
+                <br>
+                <div style="display: flex; gap: 2rem; align-items: center; justify-content: center; flex-wrap: wrap;">
+                    <div style="text-align: center; border: 2px solid black; padding: 1rem; width: 45%;">
+                        <div style="font-size: 4rem;">🐠</div>
+                        <h4>The Goldfish (MLP)</h4>
+                        <p>"I see a word. I forget immediately."</p>
+                        <p><strong>Result:</strong> Can't understand sentences.</p>
+                    </div>
+                    <div
+                        style="text-align: center; border: 4px solid black; padding: 1rem; width: 45%; background: #f0f0f0;">
+                        <div style="font-size: 4rem;">🐘</div>
+                        <h4>The Elephant (RNN)</h4>
+                        <p>"I remember what you said before."</p>
+                        <p><strong>Result:</strong> Understands Context!</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- CONCEPT: HOW TO BUILD AN RNN -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <h3>🧠 Concept: How to Build an RNN (The "Feedback Loop") 🔄</h3>
+                    <p>How do we turn a standard network (MLP) into an RNN?</p>
+                </div>
+                <div style="padding: 1rem; text-align: left;">
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 1rem;">
+                            <strong>Step 1:</strong> Take a normal Feedforward Network (Input ➡️ Hidden ➡️ Output).
+                        </li>
+                        <li style="margin-bottom: 1rem;">
+                            <strong>Step 2:</strong> Add a <strong>Looping Wire</strong> connecting the Hidden Layer
+                            back to itself.
+                        </li>
+                        <li style="margin-bottom: 1rem;">
+                            <strong>Result:</strong> Now, the output of Step 1 becomes an <em>input</em> for Step 2!
+                            This "Self-Connection" is the <strong>Memory</strong>.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- FORMULA VISUAL -->
+                <div class="loop-diagram" style="text-align: center; padding: 2rem; border-top: 2px dashed #ddd;">
+                    <h4>📐 The Formula</h4>
+                    <div
+                        style="font-size: 1.5rem; font-family: 'Fira Code', monospace; background: #eef; color: #333; padding: 1rem; display: inline-block; border-radius: 8px;">
+                        <strong>New Memory</strong> = Current Input + <strong>Old Memory</strong>
+                    </div>
+                    <p style="margin-top: 1rem; color: #666;">Notice how it mixes the <em>Now</em> with the
+                        <em>Past</em>.
+                    </p>
+                </div>
+
+                <!-- WHAT IS IT LIKE? (TV SHOW) -->
+                <div class="concept-card" style="margin-top: 2rem; border: 2px solid gold;">
+                    <h3>💡 Why? (The TV Show Analogy) 📺</h3>
+                    <p>Imagine watching a TV series. If you forget <em>Episode 1</em>, then <em>Episode 2</em> makes no
+                        sense! 😵‍💫</p>
+                    <p>The RNN passes the <strong>"Story So Far"</strong> (Hidden State) to the <strong>Next
+                            Episode</strong>.</p>
+                </div>
+
+                <!-- QUICK CHECK -->
+                <div class="activity-box" style="margin-top: 2rem; background: #fafafa;">
+                    <h4>📝 Quick Check:</h4>
+                    <p>Standard Networks <strong>forget</strong> everything. RNNs <strong>remember</strong>.</p>
+                    <p>Where does the RNN send its memory?</p>
+                    <div style="margin-top: 1rem;">
+                        <span>Answer: It keeps it for the </span>
+                        <select id="rnn-check-input" style="padding: 0.5rem; width: 200px;">
+                            <option value="">Select an answer...</option>
+                            <option value="trash">To the Trash 🗑️</option>
+                            <option value="output">To the Output Only 📤</option>
+                            <option value="next_step">To the Next Step (Future) 🔮</option>
+                        </select>
+                        <button onclick="checkRNNConcept()" class="check-btn"
+                            style="padding: 0.5rem 1rem; margin-left: 0.5rem;">Check</button>
+                    </div>
+                    <p id="rnn-check-feedback" class="feedback-msg"></p>
+                    <p class="hint">(Hint: Next Step!)</p>
+                </div>
+            </div>
+
+            <!-- DEEP DIVE: DECODING THE MATH -->
+            <div class="activity-box" style="margin-top: 2rem; border-left: 5px solid #007bff; padding-left: 1rem;">
+                <div class="activity-header">
+                    <h3>💎 Deep Dive: Decoding the Math (Step-by-Step)</h3>
+                    <p>Let's trace how the sentence <em>"Movies was Good"</em> builds memory (h).</p>
+                </div>
+
+                <div class="math-trace-container"
+                    style="font-family: 'Fira Code', monospace; background: #f4f6f8; padding: 1.5rem; border-radius: 8px;">
+
+                    <!-- Step 1 -->
+                    <div class="step-item" style="margin-bottom: 2rem;">
+                        <h4 style="color: #d63384;">Step 1 (Time t-1): "Movies"</h4>
+                        <div style="background: white; padding: 0.5rem; border: 1px solid #ddd; margin-bottom: 0.5rem;">
+                            h<sub>t-1</sub> = tanh( W<sub>h</sub>·h<sub>t-2</sub> + W<sub>x</sub>·"Movies" + b )
+                        </div>
+                        <p>➡️ <strong>Memory is now:</strong> "Context = Cinema"</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-item" style="margin-bottom: 2rem;">
+                        <h4 style="color: #d63384;">Step 2 (Time t): "was"</h4>
+                        <div style="background: white; padding: 0.5rem; border: 1px solid #ddd; margin-bottom: 0.5rem;">
+                            h<sub>t</sub> = tanh( W<sub>h</sub>·<strong style="color:blue">h<sub>t-1</sub></strong> +
+                            W<sub>x</sub>·"was" + b )
+                        </div>
+                        <p>➡️ <strong>Result:</strong> Mixes "Cinema" + "Past Tense"</p>
+                        <p>➡️ <strong>Memory is now:</strong> "Cinema History"</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-item">
+                        <h4 style="color: #d63384;">Step 3 (Time t+1): "Good"</h4>
+                        <div style="background: white; padding: 0.5rem; border: 1px solid #ddd; margin-bottom: 0.5rem;">
+                            h<sub>t+1</sub> = tanh( W<sub>h</sub>·<strong style="color:blue">h<sub>t</sub></strong> +
+                            W<sub>x</sub>·"Good" + b )
+                        </div>
+                        <p>➡️ <strong>Result:</strong> Mixes "Cinema History" + "Positive"</p>
+                        <p>➡️ <strong>Memory is now:</strong> "Good Film Review"</p>
+                    </div>
+
+                </div>
+
+                <div class="concept-card" style="margin-top: 2rem; background: #fff3cd; border-color: #ffecb5;">
+                    <h3>🚨 Critical Rule: Shared Weights</h3>
+                    <p>Notice we used <strong>W<sub>h</sub></strong> and <strong>W<sub>x</sub></strong> every time?</p>
+                    <p><strong>The Analogy:</strong> You don't buy a new cookbook for Tuesday's soup. You use the
+                        <strong>SAME Recipe</strong> (Shared Weights) for every single word!
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- ACTIVITY: SENTENCE PROCESSOR -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <h3>🧠 Activity: The Sentence Processor</h3>
+                    <p>Watch how the RNN's "Memory" changes word by word.</p>
+                </div>
+
+                <div class="rnn-container"
+                    style="display: flex; flex-direction: column; align-items: center; gap: 2rem;">
+
+                    <div class="sentence-display"
+                        style="font-size: 2rem; font-weight: bold; font-family: 'Fira Code', monospace;">
+                        Sentence: "<span id="word-1" class="word">This</span> <span id="word-2"
+                            class="word">movie</span> <span id="word-3" class="word">was</span> <span id="word-4"
+                            class="word">amazing</span>"
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button id="rnn-step-btn" class="check-btn" onclick="stepRNN()" style="margin: 0;">Step
+                            1: Read
+                            'This'</button>
+                        <button id="rnn-reset-btn" class="check-btn" onclick="resetRNN()"
+                            style="margin: 0; background: #666; border-color: #666;">Reset</button>
+                    </div>
+
+                    <!-- MEMORY STATE DISPLAY -->
+                    <div class="memory-box"
+                        style="border: 4px solid black; padding: 2rem; width: 100%; box-sizing: border-box; text-align: center;">
+                        <h4>🧠 RNN Memory State:</h4>
+                        <div id="rnn-memory-display" style="font-size: 1.5rem; min-height: 2rem; color: #444;">
+                            [Empty - Waiting for input...]
+                        </div>
+                        <div id="rnn-sentiment" style="font-size: 2rem; margin-top: 1rem; font-weight: 900;">
+                            Sentiment: Neutral 😐
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- MODULE 4: SENTIMENT CLASSIFIER PROJECT (CODE LAB) -->
+        <section id="module4" class="module" style="background: #fdfdfd; border-top: 5px solid #6f42c1;">
+            <div class="module-header">
+                <h2>Project: Building the Sentiment Bot 🤖💻</h2>
+                <p>Now let's build a <strong>real</strong> AI Brain using Python & Keras!</p>
+            </div>
+
+            <!-- STEP 1: DATA -->
+            <div class="concept-card" style="border-left: 5px solid #28a745;">
+                <h3 style="display: flex; align-items: center; gap: 0.5rem;"><span style="font-size: 1.5rem;">📚</span>
+                    Step 1: The Data (Teaching Examples)</h3>
+                <p>We need to show the brain what "Good" and "Bad" looks like. We label them <strong>1
+                        (Positive)</strong> and <strong>0 (Negative)</strong>.</p>
+                <div class="code-block"
+                    style="background: #1e1e1e; color: #d4d4d4; padding: 1.5rem; border-radius: 8px; font-family: 'Fira Code', monospace; overflow-x: auto; font-size: 0.9rem; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+                    <pre style="margin: 0;">
+<span style="color: #6a9955;"># 1. SETUP DATA (Sentences + Labels)</span>
+train_sentences = [
+    <span style="color: #ce9178;">'The movie was truly amazing'</span>,      <span style="color: #6a9955;"># Positive (1)</span>
+    <span style="color: #ce9178;">'I absolutely loved the pizza'</span>,     <span style="color: #6a9955;"># Positive (1)</span>
+    <span style="color: #ce9178;">'The service was terrible'</span>,         <span style="color: #6a9955;"># Negative (0)</span>
+    <span style="color: #ce9178;">'I really hated the boring movie'</span>   <span style="color: #6a9955;"># Negative (0)</span>
+]
+labels = [<span style="color: #b5cea8;">1</span>, <span style="color: #b5cea8;">1</span>, <span style="color: #b5cea8;">0</span>, <span style="color: #b5cea8;">0</span>]</pre>
+                </div>
+            </div>
+
+            <!-- STEP 2: PIPELINE -->
+            <div class="concept-card" style="border-left: 5px solid #ffc107;">
+                <h3 style="display: flex; align-items: center; gap: 0.5rem;"><span style="font-size: 1.5rem;">🏭</span>
+                    Step 2: The Pipeline (Converting Words to Math)</h3>
+                <p>Computers can't read words. We need 3 main functions to fix this:</p>
+
+                <!-- Sub-step 1 -->
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: #666; margin-bottom: 0.5rem;">1. Create the Dictionary (fit_on_texts)</h4>
+                    <p style="font-size: 0.9rem;">Scans all sentences and assigns a unique ID to every word (e.g.,
+                        "movie" = 1).</p>
+                    <div class="code-block"
+                        style="background: #1e1e1e; color: #d4d4d4; padding: 1rem; border-radius: 6px; font-family: 'Fira Code', monospace; overflow-x: auto;">
+                        <pre style="margin: 0;">tokenizer = Tokenizer(num_words=<span style="color: #b5cea8;">100</span>, oov_token=<span style="color: #ce9178;">"&lt;OOV&gt;"</span>)
+tokenizer.fit_on_texts(train_sentences)</pre>
+                    </div>
+                </div>
+
+                <!-- Sub-step 2 -->
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="color: #666; margin-bottom: 0.5rem;">2. Convert to Numbers (texts_to_sequences)</h4>
+                    <p style="font-size: 0.9rem;">Replaces words with their IDs. Example: <em>"The movie"</em> &rarr;
+                        <code>[4, 1]</code></p>
+                    <div class="code-block"
+                        style="background: #1e1e1e; color: #d4d4d4; padding: 1rem; border-radius: 6px; font-family: 'Fira Code', monospace; overflow-x: auto;">
+                        <pre style="margin: 0;">sequences = tokenizer.texts_to_sequences(train_sentences)
+<span style="color: #569cd6;">print</span>(sequences)</pre>
+                    </div>
+                </div>
+
+                <!-- Sub-step 3 -->
+                <div>
+                    <h4 style="color: #666; margin-bottom: 0.5rem;">3. Make Length Uniform (pad_sequences)</h4>
+                    <p style="font-size: 0.9rem;">Adds Zeros (0) to short sentences so every input is the same length
+                        (8).</p>
+                    <div class="code-block"
+                        style="background: #1e1e1e; color: #d4d4d4; padding: 1rem; border-radius: 6px; font-family: 'Fira Code', monospace; overflow-x: auto;">
+                        <pre style="margin: 0;">padded_data = pad_sequences(sequences, maxlen=<span style="color: #b5cea8;">8</span>, padding=<span style="color: #ce9178;">'post'</span>)
+<span style="color: #569cd6;">print</span>(padded_data)
+<span style="color: #6a9955;"># Result: [4, 1, 5, 2, 0, 0, 0, 0]</span></pre>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- STEP 3: THE MODEL -->
+            <div class="concept-card" style="border-left: 5px solid #17a2b8;">
+                <h3 style="display: flex; align-items: center; gap: 0.5rem;"><span style="font-size: 1.5rem;">🧠</span>
+                    Step 3: The Brain (The Code)</h3>
+                <p>This is where we build the network layer by layer!</p>
+                <div class="code-block"
+                    style="background: #1e1e1e; color: #d4d4d4; padding: 1.5rem; border-radius: 8px; font-family: 'Fira Code', monospace; overflow-x: auto; font-size: 0.9rem; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+                    <pre style="margin: 0;">
+<span style="color: #6a9955;"># 3. THE MODEL (Sequential)</span>
+model = Sequential()
+
+<span style="color: #6a9955;"># Layer 1: Embedding (The DNA Learner) - Converts numbers to meaning</span>
+model.add(Embedding(input_dim=<span style="color: #b5cea8;">100</span>, output_dim=<span style="color: #b5cea8;">8</span>))
+
+<span style="color: #6a9955;"># Layer 2: SimpleRNN (The Sequence Reader) - Reads step-by-step</span>
+model.add(SimpleRNN(<span style="color: #b5cea8;">16</span>))
+
+<span style="color: #6a9955;"># Layer 3: Output (The Decision) - 0 to 1 Score</span>
+model.add(Dense(<span style="color: #b5cea8;">1</span>, activation=<span style="color: #ce9178;">'sigmoid'</span>))
+
+model.compile(loss=<span style="color: #ce9178;">'binary_crossentropy'</span>, optimizer=<span style="color: #ce9178;">'adam'</span>, metrics=[<span style="color: #ce9178;">'accuracy'</span>])</pre>
+                </div>
+            </div>
+
+            <!-- STEP 4: TRAIN & PREDICT -->
+            <div class="concept-card" style="border-left: 5px solid #dc3545;">
+                <h3 style="display: flex; align-items: center; gap: 0.5rem;"><span style="font-size: 1.5rem;">🎯</span>
+                    Step 4: Train & Predict</h3>
+                <p>We teach it (Fit) and then test it (Predict).</p>
+                <div class="code-block"
+                    style="background: #1e1e1e; color: #d4d4d4; padding: 1.5rem; border-radius: 8px; font-family: 'Fira Code', monospace; overflow-x: auto; font-size: 0.9rem; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+                    <pre style="margin: 0;">
+<span style="color: #6a9955;"># 4. TRAIN (Teach the brain)</span>
+model.fit(padded_data, labels, epochs=<span style="color: #b5cea8;">50</span>)
+
+<span style="color: #6a9955;"># 5. PREDICT (Test it!)</span>
+test_text = [<span style="color: #ce9178;">"I loved the exciting movie"</span>]
+test_seq = tokenizer.texts_to_sequences(test_text)
+test_pad = pad_sequences(test_seq, maxlen=<span style="color: #b5cea8;">8</span>)
+
+preds = model.predict(test_pad)
+<span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Prediction:"</span>, preds)  <span style="color: #6a9955;"># Output: [[0.92]] (Positive!)</span></pre>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
