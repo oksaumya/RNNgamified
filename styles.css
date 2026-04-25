@@ -1,0 +1,466 @@
+:root {
+    --bg-color: #ffffff;
+    --card-bg: #ffffff;
+    --text-primary: #000000;
+    --text-secondary: #000000;
+    --accent: #000000;
+    --accent-glow: rgba(0, 0, 0, 0.1);
+    --success: #000000;
+    --error: #000000;
+    --warning: #000000;
+    --border-color: #000000;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+    font-size: 24px;
+    /* Large base font for Projector */
+}
+
+.container {
+    max-width: 1400px;
+    /* Wider for large screens */
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.main-header {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: #ffffff;
+    border-bottom: 4px solid var(--border-color);
+}
+
+.main-header h1 {
+    font-size: 4rem;
+    margin: 0;
+    color: #000000;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    font-weight: bold;
+}
+
+/* Module Styles */
+.module {
+    margin-bottom: 4rem;
+    opacity: 1;
+    /* Remove fade input for clarity */
+}
+
+.module-header h2 {
+    font-size: 2.5rem;
+    border-left: 8px solid var(--accent);
+    padding-left: 1rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+/* Concept Card */
+.concept-card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border: 3px solid var(--border-color);
+    border-radius: 0;
+    /* Boxy look for clarity */
+    margin-bottom: 2rem;
+    box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+    /* Brutalist shadow */
+}
+
+/* Activity Box */
+.activity-box {
+    background: #ffffff;
+    border: 4px dashed var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+.activity-header h3 {
+    margin-top: 0;
+    font-size: 2rem;
+    text-decoration: underline;
+    text-align: center;
+    /* Centered as per screenshot */
+}
+
+/* Job Interview Game */
+.game-container {
+    margin-top: 2rem;
+}
+
+.candidates,
+.jobs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* Force 3 columns */
+    gap: 2rem;
+    margin-bottom: 3rem;
+    justify-content: center;
+}
+
+.draggable {
+    background: #ffffff;
+    padding: 2rem;
+    width: 100%;
+    /* Fill grid cell */
+    box-sizing: border-box;
+    cursor: grab;
+    border: 4px solid var(--border-color);
+    /* Thicker border */
+    box-shadow: 8px 8px 0px 0px #000000;
+    transition: transform 0.1s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.draggable:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 10px 10px 0px 0px #000000;
+}
+
+.draggable:active {
+    cursor: grabbing;
+    transform: translate(2px, 2px);
+    box-shadow: 4px 4px 0px 0px #000000;
+}
+
+.draggable .icon {
+    font-size: 4rem;
+    /* Larger icons */
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.draggable .name {
+    font-weight: 900;
+    font-size: 1.3rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.draggable .desc {
+    font-size: 1rem;
+    color: #000000;
+    text-align: center;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.drop-zone {
+    background: #f0f0f0;
+    border: 3px dashed #000000;
+    border-radius: 12px;
+    padding: 2rem;
+    min-height: 350px;
+    /* Taller */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    /* Space out title and placeholder */
+    box-sizing: border-box;
+}
+
+.drop-zone.drag-over {
+    background: #e0e0e0;
+    border-style: solid;
+    border-width: 4px;
+}
+
+.drop-zone.correct {
+    border-style: solid;
+    border-width: 5px;
+    background: #ffffff;
+}
+
+.job-title {
+    font-weight: 900;
+    font-size: 1.6rem;
+    color: #000000;
+    margin-bottom: 1rem;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.job-desc {
+    font-size: 1.1rem;
+    text-align: center;
+    color: #000000;
+    margin-bottom: auto;
+    /* Push placeholder down */
+    font-weight: 500;
+}
+
+.placeholder {
+    font-size: 1.1rem;
+    color: #000000;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid black;
+    padding: 10px 20px;
+    background: #ffffff;
+    margin-top: 1rem;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.feedback-msg {
+    text-align: center;
+    margin-top: 2rem;
+    font-weight: 900;
+    font-size: 2rem;
+    min-height: 3rem;
+    border: 2px solid transparent;
+    padding: 0.5rem;
+}
+
+.success-msg {
+    color: #000000;
+    border-color: #000000;
+    background: #e6e6e6;
+}
+
+.error-msg {
+    color: #000000;
+    text-decoration: line-through;
+}
+
+/* AI Doctor */
+.case-study {
+    background: #ffffff;
+    padding: 2rem;
+    border: 3px solid #000000;
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    box-shadow: 8px 8px 0px 0px #000000;
+}
+
+.case-icon {
+    font-size: 3rem;
+    background: #f0f0f0;
+    padding: 1rem;
+    border: 3px solid black;
+    border-radius: 50%;
+}
+
+.diagnosis-area {
+    margin-top: 1.5rem;
+    background: #f0f0f0;
+    padding: 1.5rem;
+    border: 3px solid black;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+select {
+    background: #ffffff;
+    color: black;
+    border: 2px solid black;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-family: inherit;
+    flex-grow: 1;
+    cursor: pointer;
+}
+
+.check-btn {
+    background: #000000;
+    color: #ffffff;
+    border: 3px solid #000000;
+    padding: 1.5rem 4rem;
+    font-weight: 900;
+    cursor: pointer;
+    font-size: 1.5rem;
+    display: block;
+    margin: 4rem auto 0;
+    text-transform: uppercase;
+    box-shadow: 8px 8px 0px 0px #888888;
+    transition: transform 0.1s;
+}
+
+.check-btn:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 11px 11px 0px 0px #888888;
+    background: #333333;
+}
+
+.check-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 5px 5px 0px 0px #888888;
+}
+
+.result-icon {
+    font-size: 2.5rem;
+}
+
+/* --- MODULE 2 STYLES --- */
+
+/* Flow Diagram (Hidden Layers) */
+.flow-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+.flow-step {
+    border: 3px solid black;
+    padding: 1rem 1.5rem;
+    box-shadow: 5px 5px 0px 0px #000000;
+    background: #ffffff;
+}
+
+.arrow {
+    font-size: 2rem;
+}
+
+/* Reference Table */
+.reference-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    border: 3px solid black;
+    font-size: 1.2rem;
+}
+
+.reference-table th,
+.reference-table td {
+    border: 2px solid black;
+    padding: 1rem;
+    text-align: left;
+}
+
+.reference-table th {
+    background-color: #f0f0f0;
+    text-transform: uppercase;
+    border-bottom: 4px solid black;
+}
+
+.reference-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Activation Game Inputs */
+.game-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0;
+    font-weight: bold;
+    flex-wrap: wrap;
+}
+
+.game-row input {
+    border: 3px solid black;
+    padding: 0.5rem;
+    font-size: 1.3rem;
+    font-family: inherit;
+    width: 120px;
+    text-align: center;
+}
+
+.hint {
+    font-size: 1rem;
+    font-style: italic;
+    color: #444;
+}
+
+/* Art Studio (Hidden Layers) */
+.layer-btn {
+    background: white;
+    border: 3px solid black;
+    padding: 1rem 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0px 0px black;
+    transition: transform 0.1s;
+}
+
+.layer-btn:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px black;
+}
+
+.layer-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px black;
+}
+
+.layer-btn:disabled {
+    background: #ccc;
+    color: #666;
+    border-color: #666;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.art-canvas {
+    transition: all 0.5s;
+}
+
+/* --- MODULE 3 STYLES --- */
+
+.word {
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.word.active {
+    background-color: yellow;
+    color: black;
+    border: 2px solid black;
+    box-shadow: 4px 4px 0px 0px black;
+}
+
+.tooltip {
+    border-bottom: 2px dotted white;
+    cursor: help;
+    position: relative;
+}
+
+.tooltip:hover {
+    color: yellow;
+}
+
+/* Animation for Memory Update */
+@keyframes flash {
+    0% {
+        background-color: white;
+    }
+
+    50% {
+        background-color: yellow;
+    }
+
+    100% {
+        background-color: white;
+    }
+}
+
+.memory-flash {
+    animation: flash 0.5s ease-in-out;
+}
